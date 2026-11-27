@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Timetable - ClassSync</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <rect x="8" y="8" width="14" height="14" rx="3" fill="#4F46E5"/>
+                        <rect x="26" y="8" width="14" height="14" rx="3" fill="#6366F1"/>
+                        <rect x="8" y="26" width="14" height="14" rx="3" fill="#818CF8"/>
+                        <rect x="26" y="26" width="14" height="14" rx="3" fill="#A5B4FC"/>
+                    </svg>
+                    <span>ClassSync</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="faculty-timetable.html" class="nav-item active">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                    <span>My Timetable</span>
+                </a>
+                <a href="faculty-subjects.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                    <span>My Subjects</span>
+                </a>
+                <a href="faculty-leave.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                    <span>Leave Request</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">F</div>
+                    <div class="user-details">
+                        <p class="user-name">Faculty User</p>
+                        <p class="user-role">CSE Department</p>
+                    </div>
+                </div>
+                <button class="btn btn-text" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <div>
+                    <h1>My Weekly Schedule</h1>
+                    <p class="subheader">CSE Department • 16 hours this week • <span class="status-badge balanced">Balanced</span></p>
+                </div>
+                <div class="week-nav">
+                    <button class="btn btn-icon">←</button>
+                    <span class="week-label">Week of Oct 23 - Oct 27, 2024</span>
+                    <button class="btn btn-icon">→</button>
+                </div>
+            </header>
+            
+            <!-- Timetable Grid -->
+            <div class="panel panel-full">
+                <div class="panel-content">
+                    <div class="timetable-grid faculty-view">
+                        <table class="timetable-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Mon</th>
+                                    <th>Tue</th>
+                                    <th>Wed</th>
+                                    <th>Thu</th>
+                                    <th>Fri</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-slot">9:00 - 10:00</td>
+                                    <td class="slot theory">
+                                        <div class="class-info">
+                                            <strong>DBMS</strong>
+                                            <span class="batch">CSE-A</span>
+                                            <span class="room">Room 101</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot theory">
+                                        <div class="class-info">
+                                            <strong>DS</strong>
+                                            <span class="batch">CSE-B</span>
+                                            <span class="room">Room 102</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">
+                                        <div class="class-info">
+                                            <strong>CN</strong>
+                                            <span class="batch">ECE-A</span>
+                                            <span class="room">Room 103</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot free">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">10:00 - 11:00</td>
+                                    <td class="slot lab">
+                                        <div class="class-info">
+                                            <strong>DS Lab</strong>
+                                            <span class="batch">CSE-A</span>
+                                            <span class="room">Lab 1</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">
+                                        <div class="class-info">
+                                            <strong>DBMS</strong>
+                                            <span class="batch">CSE-A</span>
+                                            <span class="room">Room 101</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot elective">
+                                        <div class="class-info">
+                                            <strong>AI</strong>
+                                            <span class="batch">Multi-dept</span>
+                                            <span class="room">Room 201</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">11:00 - 12:00</td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">
+                                        <div class="class-info">
+                                            <strong>CN</strong>
+                                            <span class="batch">ECE-A</span>
+                                            <span class="room">Room 103</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot lab">
+                                        <div class="class-info">
+                                            <strong>CN Lab</strong>
+                                            <span class="batch">ECE-A</span>
+                                            <span class="room">Lab 2</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot theory">
+                                        <div class="class-info">
+                                            <strong>DBMS</strong>
+                                            <span class="batch">CSE-B</span>
+                                            <span class="room">Room 102</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot free">-</td>
+                                </tr>
+                                <tr class="break-row">
+                                    <td class="time-slot">12:00 - 13:00</td>
+                                    <td colspan="5" class="break">LUNCH BREAK</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">13:00 - 14:00</td>
+                                    <td class="slot theory">
+                                        <div class="class-info">
+                                            <strong>DS</strong>
+                                            <span class="batch">CSE-A</span>
+                                            <span class="room">Room 101</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">
+                                        <div class="class-info">
+                                            <strong>OS</strong>
+                                            <span class="batch">CSE-C</span>
+                                            <span class="room">Room 104</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot lab">
+                                        <div class="class-info">
+                                            <strong>DBMS Lab</strong>
+                                            <span class="batch">CSE-B</span>
+                                            <span class="room">Lab 4</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot free">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">14:00 - 15:00</td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">
+                                        <div class="class-info">
+                                            <strong>OS</strong>
+                                            <span class="batch">CSE-C</span>
+                                            <span class="room">Room 104</span>
+                                        </div>
+                                    </td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot free">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="legend">
+                        <div class="legend-item"><span class="legend-color theory"></span>Theory</div>
+                        <div class="legend-item"><span class="legend-color lab"></span>Lab</div>
+                        <div class="legend-item"><span class="legend-color elective"></span>Elective</div>
+                        <div class="legend-item"><span class="legend-color free"></span>Free</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Workload Bar Chart -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Subject Workload Distribution</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="workload-chart">
+                        <div class="workload-item">
+                            <div class="workload-label">DBMS</div>
+                            <div class="workload-bar-container">
+                                <div class="workload-bar theory" style="width: 80%">
+                                    <span>8 hrs (Theory)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="workload-item">
+                            <div class="workload-label">DS</div>
+                            <div class="workload-bar-container">
+                                <div class="workload-bar theory" style="width: 50%">
+                                    <span>5 hrs (Theory)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="workload-item">
+                            <div class="workload-label">CN</div>
+                            <div class="workload-bar-container">
+                                <div class="workload-bar lab" style="width: 30%">
+                                    <span>3 hrs (Lab)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notifications Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Notifications</h3>
+                    <span class="badge badge-info">3</span>
+                </div>
+                <div class="panel-content">
+                    <div class="notifications-list">
+                        <div class="notification-item success">
+                            <div class="notification-icon">✓</div>
+                            <div class="notification-content">
+                                <p class="notification-title">Timetable Published</p>
+                                <p class="notification-text">Fall 2024 timetable has been published</p>
+                                <span class="notification-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="notification-item info">
+                            <div class="notification-icon">ℹ</div>
+                            <div class="notification-content">
+                                <p class="notification-title">Leave Request Approved</p>
+                                <p class="notification-text">Your leave for Oct 25 is approved</p>
+                                <span class="notification-time">1 day ago</span>
+                            </div>
+                        </div>
+                        <div class="notification-item warning">
+                            <div class="notification-icon">⚠</div>
+                            <div class="notification-content">
+                                <p class="notification-title">Room Change</p>
+                                <p class="notification-text">DS class moved from Room 102 to Room 105</p>
+                                <span class="notification-time">2 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/faculty.js"></script>
+</body>
+</html>

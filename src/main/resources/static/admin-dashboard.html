@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ClassSync</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <rect x="8" y="8" width="14" height="14" rx="3" fill="#4F46E5"/>
+                        <rect x="26" y="8" width="14" height="14" rx="3" fill="#6366F1"/>
+                        <rect x="8" y="26" width="14" height="14" rx="3" fill="#818CF8"/>
+                        <rect x="26" y="26" width="14" height="14" rx="3" fill="#A5B4FC"/>
+                    </svg>
+                    <span>ClassSync</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-item active">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                    <span>Overview</span>
+                </a>
+                <a href="input-wizard.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    <span>Input Parameters</span>
+                </a>
+                <a href="room-management.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+                    <span>Room Management</span>
+                </a>
+                
+                <a href="faculty-load.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                    <span>Faculty Load</span>
+                </a>
+                <a href="publish.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                    <span>Publish</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <p class="user-name">Admin User</p>
+                        <p class="user-role">Administrator</p>
+                    </div>
+                </div>
+                <button class="btn btn-text" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Admin Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="regenerateTimetable()">
+                        <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></span>
+                        Re-generate Timetable
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stat Cards -->
+            <div class="stats-grid">
+                <div class="stat-card blue-card clickable-section" onclick="showSectionInfo('rooms')">
+                    <div class="stat-icon blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+                    <div class="stat-content">
+                        <h3 id="totalRooms">24</h3>
+                        <p>Total Classrooms</p>
+                        <span class="stat-sub clickable-sub" onclick="event.stopPropagation(); showSectionInfo('labs')">8 Labs included</span>
+                    </div>
+                </div>
+                <div class="stat-card green-card clickable-section" onclick="window.location.href='faculty-list.html'">
+                    <div class="stat-icon green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                    <div class="stat-content">
+                        <h3 id="facultyCount">38</h3>
+                        <p>Faculty Members</p>
+                        <span class="stat-sub warning clickable-sub" onclick="event.stopPropagation(); showSectionInfo('faculty-leave')">View all faculty</span>
+                    </div>
+                </div>
+                <div class="stat-card purple-card clickable-section" onclick="showSectionInfo('subjects')">
+                    <div class="stat-icon purple"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                    <div class="stat-content">
+                        <h3 id="subjectsCount">56</h3>
+                        <p>Total Subjects</p>
+                        <span class="stat-sub clickable-sub" onclick="event.stopPropagation(); showSectionInfo('electives')">12 Electives</span>
+                    </div>
+                </div>
+                <div class="stat-card red-card clickable-section" onclick="showSectionInfo('conflicts')">
+                    <div class="stat-icon red"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                    <div class="stat-content">
+                        <h3 id="conflictsCount">2</h3>
+                        <p>Active Conflicts</p>
+                        <span class="stat-sub danger clickable-sub" onclick="event.stopPropagation(); showSectionInfo('critical-conflicts')">Action needed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Input Parameters Panel -->
+                <div class="panel clickable-section" onclick="showSectionInfo('input-params')">
+                    <div class="panel-header">
+                        <h3>Input Parameters Summary</h3>
+                        <a href="input-wizard.html" class="btn btn-text" onclick="event.stopPropagation()">Edit</a>
+                    </div>
+                    <div class="panel-content">
+                        <div class="param-grid">
+                            <div class="param-item">
+                                <span class="param-label">Semester</span>
+                                <span class="param-value" id="semesterName">Fall 2024</span>
+                            </div>
+                            <div class="param-item">
+                                <span class="param-label">Batches</span>
+                                <span class="param-value" id="batchCount">12 (UG + PG)</span>
+                            </div>
+                            <div class="param-item">
+                                <span class="param-label">Max Classes/Day</span>
+                                <span class="param-value">6 periods</span>
+                            </div>
+                            <div class="param-item">
+                                <span class="param-label">Lab Slots/Week</span>
+                                <span class="param-value">2 per subject</span>
+                            </div>
+                            <div class="param-item">
+                                <span class="param-label">Fixed Slots</span>
+                                <span class="param-value">4 scheduled</span>
+                            </div>
+                            <div class="param-item">
+                                <span class="param-label">Working Days</span>
+                                <span class="param-value">Mon - Fri</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Conflicts Panel -->
+                <div class="panel clickable-section" onclick="showSectionInfo('active-conflicts')">
+                    <div class="panel-header">
+                        <h3>Active Conflicts</h3>
+                        <span class="badge badge-danger" id="conflictBadge">2</span>
+                    </div>
+                    <div class="panel-content">
+                        <div id="conflictsList" class="conflicts-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timetable Preview -->
+            <div class="panel panel-full">
+                <div class="panel-header">
+                    <h3>Timetable Preview</h3>
+                    <div class="batch-tabs">
+                        <button class="tab-btn active">CSE-A</button>
+                        <button class="tab-btn">CSE-B</button>
+                        <button class="tab-btn">ECE-A</button>
+                        <button class="tab-btn">ECE-B</button>
+                        <button class="tab-btn">ME-A</button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="timetable-grid" id="timetablePreview">
+                        <table class="timetable-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-slot">9:00 - 10:00</td>
+                                    <td class="slot theory">DBMS<br><small>Room 101</small></td>
+                                    <td class="slot theory">DS<br><small>Room 102</small></td>
+                                    <td class="slot lab">DS Lab<br><small>Lab 1</small></td>
+                                    <td class="slot theory">Math<br><small>Room 103</small></td>
+                                    <td class="slot elective">AI<br><small>Room 201</small></td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">10:00 - 11:00</td>
+                                    <td class="slot theory">CN<br><small>Room 101</small></td>
+                                    <td class="slot theory">DBMS<br><small>Room 102</small></td>
+                                    <td class="slot theory">DS<br><small>Room 103</small></td>
+                                    <td class="slot lab">CN Lab<br><small>Lab 2</small></td>
+                                    <td class="slot theory">Math<br><small>Room 101</small></td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">11:00 - 12:00</td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">OS<br><small>Room 104</small></td>
+                                    <td class="slot theory">CN<br><small>Room 101</small></td>
+                                    <td class="slot theory">DBMS<br><small>Room 102</small></td>
+                                    <td class="slot lab">OS Lab<br><small>Lab 3</small></td>
+                                </tr>
+                                <tr class="break-row">
+                                    <td class="time-slot">12:00 - 13:00</td>
+                                    <td colspan="5" class="break">LUNCH BREAK</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">13:00 - 14:00</td>
+                                    <td class="slot theory">OS<br><small>Room 104</small></td>
+                                    <td class="slot elective">ML<br><small>Room 202</small></td>
+                                    <td class="slot theory">CN<br><small>Room 101</small></td>
+                                    <td class="slot theory">OS<br><small>Room 104</small></td>
+                                    <td class="slot theory">DS<br><small>Room 103</small></td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">14:00 - 15:00</td>
+                                    <td class="slot lab">DBMS Lab<br><small>Lab 4</small></td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">OS<br><small>Room 104</small></td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">CN<br><small>Room 101</small></td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">15:00 - 16:00</td>
+                                    <td class="slot elective">Cloud<br><small>Room 203</small></td>
+                                    <td class="slot lab">ML Lab<br><small>Lab 5</small></td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">Math<br><small>Room 103</small></td>
+                                    <td class="slot free">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="legend">
+                        <div class="legend-item"><span class="legend-color theory"></span>Theory</div>
+                        <div class="legend-item"><span class="legend-color lab"></span>Lab</div>
+                        <div class="legend-item"><span class="legend-color elective"></span>Elective</div>
+                        <div class="legend-item"><span class="legend-color conflict"></span>Conflict</div>
+                        <div class="legend-item"><span class="legend-color free"></span>Free</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dialog Overlay -->
+    <div id="sectionDialog" class="dialog-overlay">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <h3 id="dialogTitle">Section Information</h3>
+            </div>
+            <div class="dialog-content" id="dialogContent"></div>
+            <div class="dialog-footer">
+                <button class="btn btn-secondary" onclick="closeDialog()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

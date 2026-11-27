@@ -1,0 +1,13 @@
+Dept,Subject Code,Subject Name,Faculty Name,Room Type,Credits
+CSE,CS-301,Design & Analysis of Algorithms,Dr. Arindam Das,Lecture Hall,4
+CSE,CS-302,Database Management Systems,Prof. Sunita Reddy,Lecture Hall,3
+CSE,CS-303,Operating Systems Lab,Dr. Rajesh Khanna,Computer Lab,2
+CSE,CS-304,Theory of Computation,Prof. Amitav Ghosh,Lecture Hall,3
+ECE,EC-201,Digital Electronics,Dr. Meenakshi Iyer,Lecture Hall,4
+ECE,EC-202,Signals and Systems,Prof. Vikram Sarabhai,Lecture Hall,4
+ECE,EC-203,Microprocessor & Controller,Dr. S. Chatterjee,Electronics Lab,3
+ECE,EC-204,Analog Communications,Prof. Neha Kapoor,Lecture Hall,3
+ME,ME-101,Thermodynamics,Dr. G. Viswanathan,Lecture Hall,4
+ME,ME-102,Strength of Materials,Prof. Hitesh Mehra,Lecture Hall,3
+ME,ME-103,Manufacturing Processes,Dr. Anil Kulkarni,Workshop/Lab,3
+ME,ME-104,Fluid Mechanics,Prof. Sanjay Deshmukh,Lecture Hall,4

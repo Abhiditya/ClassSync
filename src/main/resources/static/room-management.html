@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Management - ClassSync</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <rect x="8" y="8" width="14" height="14" rx="3" fill="#4F46E5"/>
+                        <rect x="26" y="8" width="14" height="14" rx="3" fill="#6366F1"/>
+                        <rect x="8" y="26" width="14" height="14" rx="3" fill="#818CF8"/>
+                        <rect x="26" y="26" width="14" height="14" rx="3" fill="#A5B4FC"/>
+                    </svg>
+                    <span>ClassSync</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                    <span>Overview</span>
+                </a>
+                <a href="input-wizard.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    <span>Input Parameters</span>
+                </a>
+                <a href="room-management.html" class="nav-item active">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+                    <span>Room Management</span>
+                </a>
+                <a href="faculty-load.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                    <span>Faculty Load</span>
+                </a>
+                <a href="publish.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                    <span>Publish</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <p class="user-name">Admin User</p>
+                        <p class="user-role">Administrator</p>
+                    </div>
+                </div>
+                <button class="btn btn-text" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Room & Lab Management</h1>
+                <button class="btn btn-primary" onclick="showAddRoomModal()">+ Add Room</button>
+            </header>
+            
+            <div class="stats-grid">
+                <div class="stat-card blue-card clickable-section" onclick="showRoomInfo('total-rooms')">
+                    <div class="stat-icon blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+                    <div class="stat-content">
+                        <h3>24</h3>
+                        <p>Total Rooms</p>
+                    </div>
+                </div>
+                <div class="stat-card green-card clickable-section" onclick="showRoomInfo('available')">
+                    <div class="stat-icon green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+                    <div class="stat-content">
+                        <h3>8</h3>
+                        <p>Available Now</p>
+                        <span class="stat-sub">Ready to assign</span>
+                    </div>
+                </div>
+                <div class="stat-card blue-card clickable-section" onclick="showRoomInfo('utilization')">
+                    <div class="stat-icon blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" opacity="0.3"/><path d="M16 3.13a4 4 0 0 1 0 7.75" opacity="0.3"/></svg></div>
+                    <div class="stat-content">
+                        <h3>58%</h3>
+                        <p>Utilization</p>
+                        <span class="stat-sub">14 rooms occupied</span>
+                    </div>
+                </div>
+                <div class="stat-card warning clickable-section" onclick="showRoomInfo('maintenance')">
+                    <div class="stat-icon amber">🔧</div>
+                    <div class="stat-content">
+                        <h3>2</h3>
+                        <p>Maintenance</p>
+                        <span class="stat-sub">Back Oct 28</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" onclick="filterRooms('all', this)">All Rooms</button>
+                        <button class="tab-btn" onclick="filterRooms('classroom', this)">Classrooms</button>
+                        <button class="tab-btn" onclick="filterRooms('lab', this)">Labs</button>
+                        <button class="tab-btn" onclick="filterRooms('seminar', this)">Seminar Halls</button>
+                        <button class="tab-btn" onclick="filterRooms('available', this)">Available Now</button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="room-grid">
+                        <div class="room-card occupied">
+                            <div class="room-header">
+                                <h3>Room 101</h3>
+                                <span class="badge badge-blue">Occupied</span>
+                            </div>
+                            <span class="room-type">Classroom</span>
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Capacity</span>
+                                    <span class="stat-value">60</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Occupancy</span>
+                                    <span class="stat-value">58</span>
+                                </div>
+                            </div>
+                            <div class="room-equipment">
+                                <span class="equip-badge">Projector</span>
+                                <span class="equip-badge">AC</span>
+                            </div>
+                            <div class="room-class">
+                                <p class="current-class">Current: DBMS - CSE-A</p>
+                                <p class="next-class">Next: CN - ECE-A (11:00)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card available">
+                            <div class="room-header">
+                                <h3>Room 102</h3>
+                                <span class="badge badge-green">Available</span>
+                            </div>
+                            <span class="room-type">Classroom</span>
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Capacity</span>
+                                    <span class="stat-value">60</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Occupancy</span>
+                                    <span class="stat-value">0</span>
+                                </div>
+                            </div>
+                            <div class="room-equipment">
+                                <span class="equip-badge">Projector</span>
+                                <span class="equip-badge">AC</span>
+                            </div>
+                            <div class="room-class">
+                                <p class="next-class">Next: DS - CSE-B (10:00)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card over-capacity">
+                            <div class="room-header">
+                                <h3>Room 204</h3>
+                                <span class="badge badge-red">Over Capacity</span>
+                            </div>
+                            <span class="room-type">Classroom</span>
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Capacity</span>
+                                    <span class="stat-value">35</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Occupancy</span>
+                                    <span class="stat-value text-danger">42</span>
+                                </div>
+                            </div>
+                            <div class="room-warning">
+                                <p>⚠️ Exceeded by 7 students</p>
+                                <button class="btn btn-sm btn-warning">Suggest Room 101</button>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card maintenance">
+                            <div class="room-header">
+                                <h3>Lab 5</h3>
+                                <span class="badge badge-amber">Maintenance</span>
+                            </div>
+                            <span class="room-type">Computer Lab</span>
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Capacity</span>
+                                    <span class="stat-value">40</span>
+                                </div>
+                            </div>
+                            <div class="room-equipment">
+                                <span class="equip-badge">30 Systems</span>
+                                <span class="equip-badge">AC</span>
+                            </div>
+                            <div class="room-maintenance">
+                                <p>Under maintenance until Oct 28</p>
+                                <p>Affected classes auto-shifted</p>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card occupied">
+                            <div class="room-header">
+                                <h3>Lab 1</h3>
+                                <span class="badge badge-blue">Occupied</span>
+                            </div>
+                            <span class="room-type">Computer Lab</span>
+                            <div class="room-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Capacity</span>
+                                    <span class="stat-value">40</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Occupancy</span>
+                                    <span class="stat-value">40</span>
+                                </div>
+                            </div>
+                            <div class="room-equipment">
+                                <span class="equip-badge">35 Systems</span>
+                                <span class="equip-badge">Projector</span>
+                            </div>
+                            <div class="room-class">
+                                <p class="current-class">Current: DS Lab - CSE-A</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Room Utilization - This Week</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="utilization-chart">
+                        <div class="util-item">
+                            <span class="util-name">Room 101</span>
+                            <div class="util-bar-container">
+                                <div class="util-bar high" style="width: 95%">
+                                    <span>95%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="util-item">
+                            <span class="util-name">Room 102</span>
+                            <div class="util-bar-container">
+                                <div class="util-bar medium" style="width: 78%">
+                                    <span>78%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="util-item">
+                            <span class="util-name">Lab 1</span>
+                            <div class="util-bar-container">
+                                <div class="util-bar high" style="width: 92%">
+                                    <span>92%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="util-item">
+                            <span class="util-name">Lab 2</span>
+                            <div class="util-bar-container">
+                                <div class="util-bar medium" style="width: 65%">
+                                    <span>65%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Dialog Overlay -->
+    <div id="roomDialog" class="dialog-overlay">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <h3 id="roomDialogTitle">Room Information</h3>
+            </div>
+            <div class="dialog-content" id="roomDialogContent">
+            </div>
+            <div class="dialog-footer">
+                <button class="btn btn-secondary" onclick="closeRoomDialog()">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/room-management.js"></script>
+    <script>
+        // Room Dialog Functions
+        function showRoomInfo(section) {
+            const dialog = document.getElementById('roomDialog');
+            const dialogBox = dialog.querySelector('.dialog-box');
+            const title = document.getElementById('roomDialogTitle');
+            const content = document.getElementById('roomDialogContent');
+            
+            // Remove all color classes
+            dialogBox.classList.remove('blue-dialog', 'green-dialog', 'purple-dialog', 'red-dialog');
+            
+            const sectionData = {
+                'total-rooms': {
+                    title: '🏫 Total Rooms Overview',
+                    color: 'blue-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Room Summary</h4>
+                            <p><strong>Total:</strong> 24 rooms across campus</p>
+                        </div>
+                        <div class="stat-detail-grid">
+                            <div class="stat-detail-item">
+                                <span class="value">16</span>
+                                <span class="label">Classrooms</span>
+                            </div>
+                            <div class="stat-detail-item">
+                                <span class="value">8</span>
+                                <span class="label">Labs</span>
+                            </div>
+                        </div>
+                        <div class="info-section">
+                            <h4>Facilities</h4>
+                            <ul class="info-list">
+                                <li>All rooms equipped with projectors</li>
+                                <li>Air conditioning in 20 rooms</li>
+                                <li>Smart boards in 12 rooms</li>
+                                <li>Wheelchair accessible: 18 rooms</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'available': {
+                    title: '✓ Available Rooms',
+                    color: 'green-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Currently Available (8 rooms)</h4>
+                            <p>These rooms are free and ready to be assigned:</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Classrooms</h4>
+                            <ul class="info-list">
+                                <li><strong>Room 102</strong> - Capacity: 60 - AC, Projector</li>
+                                <li><strong>Room 105</strong> - Capacity: 45 - AC, Projector</li>
+                                <li><strong>Room 203</strong> - Capacity: 50 - Projector</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Labs</h4>
+                            <ul class="info-list">
+                                <li><strong>Lab 2</strong> - Capacity: 40 - 30 Systems, AC</li>
+                                <li><strong>Lab 4</strong> - Capacity: 35 - 25 Systems</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'utilization': {
+                    title: '👥 Room Utilization',
+                    color: 'blue-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Current Utilization: 58%</h4>
+                            <p>14 out of 24 rooms are currently occupied</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Peak Hours</h4>
+                            <ul class="info-list">
+                                <li>10:00 AM - 12:00 PM: 95% utilization</li>
+                                <li>2:00 PM - 4:00 PM: 88% utilization</li>
+                                <li>9:00 AM - 10:00 AM: 75% utilization</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Department Usage</h4>
+                            <ul class="info-list">
+                                <li>CSE: 8 rooms (highest demand)</li>
+                                <li>ECE: 5 rooms</li>
+                                <li>Mechanical: 4 rooms</li>
+                                <li>Civil: 3 rooms</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'maintenance': {
+                    title: '🔧 Maintenance Status',
+                    color: 'red-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Under Maintenance (2 rooms)</h4>
+                        </div>
+                        <div class="info-section">
+                            <h4>Lab 5 - Computer Lab</h4>
+                            <ul class="info-list">
+                                <li><strong>Issue:</strong> AC repair and network upgrade</li>
+                                <li><strong>Start Date:</strong> October 25, 2024</li>
+                                <li><strong>Expected Return:</strong> October 28, 2024</li>
+                                <li><strong>Affected Classes:</strong> Auto-shifted to Lab 2</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Room 301 - Seminar Hall</h4>
+                            <ul class="info-list">
+                                <li><strong>Issue:</strong> Projector replacement</li>
+                                <li><strong>Start Date:</strong> October 26, 2024</li>
+                                <li><strong>Expected Return:</strong> October 29, 2024</li>
+                                <li><strong>Alternative:</strong> Using Seminar Hall 302</li>
+                            </ul>
+                        </div>
+                    `
+                }
+            };
+            
+            const data = sectionData[section];
+            if (data) {
+                title.textContent = data.title;
+                content.innerHTML = data.content;
+                dialogBox.classList.add(data.color);
+                dialog.classList.add('active');
+            }
+        }
+        
+        function closeRoomDialog() {
+            const dialog = document.getElementById('roomDialog');
+            dialog.classList.remove('active');
+        }
+        
+        // Close dialog when clicking outside
+        document.addEventListener('click', function(e) {
+            const dialog = document.getElementById('roomDialog');
+            if (dialog && dialog.classList.contains('active')) {
+                if (e.target === dialog) {
+                    closeRoomDialog();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

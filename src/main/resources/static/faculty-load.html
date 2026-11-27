@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Load - ClassSync</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <rect x="8" y="8" width="14" height="14" rx="3" fill="#4F46E5"/>
+                        <rect x="26" y="8" width="14" height="14" rx="3" fill="#6366F1"/>
+                        <rect x="8" y="26" width="14" height="14" rx="3" fill="#818CF8"/>
+                        <rect x="26" y="26" width="14" height="14" rx="3" fill="#A5B4FC"/>
+                    </svg>
+                    <span>ClassSync</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                    <span>Overview</span>
+                </a>
+                <a href="input-wizard.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    <span>Input Parameters</span>
+                </a>
+                <a href="room-management.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+                    <span>Room Management</span>
+                </a>
+                <a href="faculty-load.html" class="nav-item active">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                    <span>Faculty Load</span>
+                </a>
+                <a href="publish.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                    <span>Publish</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <p class="user-name">Admin User</p>
+                        <p class="user-role">Administrator</p>
+                    </div>
+                </div>
+                <button class="btn btn-text" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Faculty Load & Leave Management</h1>
+            </header>
+            
+            <div class="stats-grid">
+                <div class="stat-card blue-card clickable-section" onclick="showFacultyInfo('total-faculty')">
+                    <div class="stat-icon blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                    <div class="stat-content">
+                        <h3>38</h3>
+                        <p>Total Faculty</p>
+                        <span class="stat-sub">5 Departments</span>
+                    </div>
+                </div>
+                <div class="stat-card green-card clickable-section" onclick="showFacultyInfo('average-load')">
+                    <div class="stat-icon green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                    <div class="stat-content">
+                        <h3>16 hrs</h3>
+                        <p>Average Load</p>
+                        <span class="stat-sub">Within norms</span>
+                    </div>
+                </div>
+                <div class="stat-card red-card clickable-section" onclick="showFacultyInfo('overloaded')">
+                    <div class="stat-icon red"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                    <div class="stat-content">
+                        <h3>3</h3>
+                        <p>Overloaded</p>
+                        <span class="stat-sub warning">Above 22 hrs/week</span>
+                    </div>
+                </div>
+                <div class="stat-card clickable-section" onclick="showFacultyInfo('on-leave')">
+                    <div class="stat-icon amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                    <div class="stat-content">
+                        <h3>3</h3>
+                        <p>On Leave Today</p>
+                        <span class="stat-sub clickable-sub" onclick="event.stopPropagation(); showFacultyInfo('substitutes')">2 substitutes assigned</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel panel-full">
+                <div class="panel-header">
+                    <h3>Faculty Workload Distribution</h3>
+                    <div class="header-actions">
+                        <select class="form-select">
+                            <option>All Departments</option>
+                            <option>CSE</option>
+                            <option>ECE</option>
+                            <option>Mechanical</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="faculty-load-list">
+                        <div class="faculty-load-item balanced">
+                            <div class="faculty-info">
+                                <div class="faculty-avatar">AS</div>
+                                <div class="faculty-details">
+                                    <h4>Dr. A. Sharma</h4>
+                                    <p>CSE Department</p>
+                                </div>
+                            </div>
+                            <div class="load-bar-container">
+                                <div class="load-bar" style="width: 72%">
+                                    <span>18 hrs</span>
+                                </div>
+                            </div>
+                            <span class="load-badge balanced">Balanced</span>
+                        </div>
+                        
+                        <div class="faculty-load-item balanced">
+                            <div class="faculty-info">
+                                <div class="faculty-avatar">PG</div>
+                                <div class="faculty-details">
+                                    <h4>Prof. P. Gupta</h4>
+                                    <p>CSE Department</p>
+                                </div>
+                            </div>
+                            <div class="load-bar-container">
+                                <div class="load-bar" style="width: 60%">
+                                    <span>15 hrs</span>
+                                </div>
+                            </div>
+                            <span class="load-badge balanced">Balanced</span>
+                        </div>
+                        
+                        <div class="faculty-load-item overloaded">
+                            <div class="faculty-info">
+                                <div class="faculty-avatar">RK</div>
+                                <div class="faculty-details">
+                                    <h4>Dr. R. Kumar</h4>
+                                    <p>ECE Department</p>
+                                </div>
+                            </div>
+                            <div class="load-bar-container">
+                                <div class="load-bar red" style="width: 100%">
+                                    <span>26 hrs</span>
+                                </div>
+                            </div>
+                            <span class="load-badge overloaded">Overloaded</span>
+                            <button class="btn btn-sm btn-warning">Redistribute</button>
+                        </div>
+                        
+                        <div class="faculty-load-item underused">
+                            <div class="faculty-info">
+                                <div class="faculty-avatar">SV</div>
+                                <div class="faculty-details">
+                                    <h4>Prof. S. Verma</h4>
+                                    <p>CSE Department</p>
+                                </div>
+                            </div>
+                            <div class="load-bar-container">
+                                <div class="load-bar amber" style="width: 32%">
+                                    <span>8 hrs</span>
+                                </div>
+                            </div>
+                            <span class="load-badge underused">Underused</span>
+                            <button class="btn btn-sm btn-primary">Assign Subjects</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel panel-full">
+                <div class="panel-header">
+                    <h3>Leave Requests</h3>
+                    <div class="header-actions">
+                        <button class="tab-btn active">All</button>
+                        <button class="tab-btn">Pending</button>
+                        <button class="tab-btn">Approved</button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Faculty</th>
+                                <th>Department</th>
+                                <th>Leave Date</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Substitute</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. A. Sharma</td>
+                                <td>CSE</td>
+                                <td>Oct 30, 2024</td>
+                                <td>Conference</td>
+                                <td><span class="badge badge-amber">Pending</span></td>
+                                <td>-</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Assign</button>
+                                    <button class="btn btn-sm btn-text">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Prof. P. Gupta</td>
+                                <td>CSE</td>
+                                <td>Oct 25, 2024</td>
+                                <td>Medical</td>
+                                <td><span class="badge badge-green">Approved</span></td>
+                                <td>Dr. R. Kumar</td>
+                                <td>
+                                    <button class="btn btn-sm btn-text">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Prof. S. Verma</td>
+                                <td>ECE</td>
+                                <td>Nov 2, 2024</td>
+                                <td>Personal</td>
+                                <td><span class="badge badge-amber">Pending</span></td>
+                                <td>-</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Assign</button>
+                                    <button class="btn btn-sm btn-text">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Department Load Distribution</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="dept-chart">
+                        <div class="dept-item">
+                            <span class="dept-name">CSE</span>
+                            <div class="dept-bar-container">
+                                <div class="dept-bar" style="width: 85%">
+                                    <span>18.5 avg hrs</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dept-item">
+                            <span class="dept-name">ECE</span>
+                            <div class="dept-bar-container">
+                                <div class="dept-bar warning" style="width: 95%">
+                                    <span>22.3 avg hrs</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dept-item">
+                            <span class="dept-name">Mechanical</span>
+                            <div class="dept-bar-container">
+                                <div class="dept-bar" style="width: 70%">
+                                    <span>15.2 avg hrs</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dept-item">
+                            <span class="dept-name">Civil</span>
+                            <div class="dept-bar-container">
+                                <div class="dept-bar" style="width: 65%">
+                                    <span>14.8 avg hrs</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dept-item">
+                            <span class="dept-name">Mathematics</span>
+                            <div class="dept-bar-container">
+                                <div class="dept-bar" style="width: 60%">
+                                    <span>13.5 avg hrs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Available Teachers for Substitution Section -->
+            <div class="panel panel-full">
+                <div class="panel-header">
+                    <h3>Available Teachers for Substitution</h3>
+                    <span class="badge badge-green">5 Available</span>
+                </div>
+                <div class="panel-content">
+                    <div class="faculty-load-list" id="availableTeachersList">
+                        <div class="faculty-load-item available-teacher" data-teacher-id="1" data-teacher-name="Prof. S. Verma" data-dept="CSE" data-load="8">
+                            <div class="faculty-info">
+                                <div class="faculty-avatar">SV</div>
+                                <div class="faculty-details">
+                                    <h4>Prof. S. Verma</h4>
+                                    <p>CSE Department</p>
+                                </div>
+                            </div>
+                            <div class="load-bar-container">
+                                <div class="load-bar amber" style="width: 32%">
+                                    <span>8 hrs</span>
+                                </div>
+                            </div>
+                            <span class="load-badge underused">Available</span>
+                            <button class="btn btn-sm btn-success" onclick="quickAssignSubstitute(1, 'Prof. S. Verma')">Quick Assign</button>
+                        </div>
+                        
+                        <div class="faculty-load-item available-teacher" data-teacher-id="2" data-teacher-name="Dr. K. Singh" data-dept="ECE" data-load="10">
+                            <div class="faculty-info">
+                                <div class="faculty-avatar">KS</div>
+                                <div class="faculty-details">
+                                    <h4>Dr. K. Singh</h4>
+                                    <p>ECE Department</p>
+                                </div>
+                            </div>
+                            <div class="load-bar-container">
+                                <div class="load-bar" style="width: 40%">
+                                    <span>10 hrs</span>
+                                </div>
+                            </div>
+                            <span class="load-badge balanced">Available</span>
+                            <button class="btn btn-sm btn-success" onclick="quickAssignSubstitute(2, 'Dr. K. Singh')">Quick Assign</button>
+                        </div>
+                        
+                        <div class="faculty-load-item available-teacher" data-teacher-id="3" data-teacher-name="Prof. M. Gupta" data-dept="ME" data-load="6">
+                            <div class="faculty-info">
+                                <div class="faculty-avatar">MG</div>
+                                <div class="faculty-details">
+                                    <h4>Prof. M. Gupta</h4>
+                                    <p>Mechanical Department</p>
+                                </div>
+                            </div>
+                            <div class="load-bar-container">
+                                <div class="load-bar amber" style="width: 24%">
+                                    <span>6 hrs</span>
+                                </div>
+                            </div>
+                            <span class="load-badge underused">Available</span>
+                            <button class="btn btn-sm btn-success" onclick="quickAssignSubstitute(3, 'Prof. M. Gupta')">Quick Assign</button>
+                        </div>
+                        
+                        <div class="faculty-load-item available-teacher" data-teacher-id="4" data-teacher-name="Dr. R. Sharma" data-dept="Civil" data-load="12">
+                            <div class="faculty-info">
+                                <div class="faculty-avatar">RS</div>
+                                <div class="faculty-details">
+                                    <h4>Dr. R. Sharma</h4>
+                                    <p>Civil Department</p>
+                                </div>
+                            </div>
+                            <div class="load-bar-container">
+                                <div class="load-bar" style="width: 48%">
+                                    <span>12 hrs</span>
+                                </div>
+                            </div>
+                            <span class="load-badge balanced">Available</span>
+                            <button class="btn btn-sm btn-success" onclick="quickAssignSubstitute(4, 'Dr. R. Sharma')">Quick Assign</button>
+                        </div>
+                        
+                        <div class="faculty-load-item available-teacher" data-teacher-id="5" data-teacher-name="Prof. L. Patel" data-dept="Math" data-load="4">
+                            <div class="faculty-info">
+                                <div class="faculty-avatar">LP</div>
+                                <div class="faculty-details">
+                                    <h4>Prof. L. Patel</h4>
+                                    <p>Mathematics Department</p>
+                                </div>
+                            </div>
+                            <div class="load-bar-container">
+                                <div class="load-bar amber" style="width: 16%">
+                                    <span>4 hrs</span>
+                                </div>
+                            </div>
+                            <span class="load-badge underused">Highly Available</span>
+                            <button class="btn btn-sm btn-success" onclick="quickAssignSubstitute(5, 'Prof. L. Patel')">Quick Assign</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Dialog Overlay -->
+    <div id="facultyDialog" class="dialog-overlay">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <h3 id="facultyDialogTitle">Faculty Information</h3>
+            </div>
+            <div class="dialog-content" id="facultyDialogContent">
+            </div>
+            <div class="dialog-footer">
+                <button class="btn btn-secondary" onclick="closeFacultyDialog()">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Substitute Assignment Modal -->
+    <div id="substituteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Assign Substitute Teacher</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Leave Request</label>
+                    <div id="substituteLeaveInfo" class="info-box"></div>
+                </div>
+                <div class="form-group">
+                    <label>Select Substitute Teacher</label>
+                    <select id="substituteSelect" class="form-control">
+                        <option value="">Choose a teacher...</option>
+                        <option value="1" data-name="Prof. S. Verma" data-dept="CSE">Prof. S. Verma (CSE) - 8 hrs load</option>
+                        <option value="2" data-name="Dr. K. Singh" data-dept="ECE">Dr. K. Singh (ECE) - 10 hrs load</option>
+                        <option value="3" data-name="Prof. M. Gupta" data-dept="ME">Prof. M. Gupta (ME) - 6 hrs load</option>
+                        <option value="4" data-name="Dr. R. Sharma" data-dept="Civil">Dr. R. Sharma (Civil) - 12 hrs load</option>
+                        <option value="5" data-name="Prof. L. Patel" data-dept="Math">Prof. L. Patel (Math) - 4 hrs load</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Classes to Cover</label>
+                    <div id="classesToCover" class="checkbox-list">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notes (Optional)</label>
+                    <textarea id="substituteNotes" class="form-control" rows="2" placeholder="Add any special instructions..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeSubstituteModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmSubstituteAssignment()">Assign Substitute</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/faculty-load.js"></script>
+    <script>
+        // Faculty Dialog Functions
+        function showFacultyInfo(section) {
+            const dialog = document.getElementById('facultyDialog');
+            const dialogBox = dialog.querySelector('.dialog-box');
+            const title = document.getElementById('facultyDialogTitle');
+            const content = document.getElementById('facultyDialogContent');
+            
+            // Remove all color classes
+            dialogBox.classList.remove('blue-dialog', 'green-dialog', 'purple-dialog', 'red-dialog');
+            
+            const sectionData = {
+                'total-faculty': {
+                    title: '👨‍🏫 Faculty Overview',
+                    color: 'blue-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Total Faculty: 38</h4>
+                            <p>Across 5 departments</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Department Breakdown</h4>
+                            <ul class="info-list">
+                                <li><strong>CSE:</strong> 12 faculty (Professors: 4, Assoc: 5, Asst: 3)</li>
+                                <li><strong>ECE:</strong> 8 faculty (Professors: 2, Assoc: 3, Asst: 3)</li>
+                                <li><strong>Mechanical:</strong> 6 faculty (Professors: 2, Assoc: 2, Asst: 2)</li>
+                                <li><strong>Civil:</strong> 5 faculty (Professors: 1, Assoc: 2, Asst: 2)</li>
+                                <li><strong>Mathematics:</strong> 7 faculty (Professors: 3, Assoc: 2, Asst: 2)</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'average-load': {
+                    title: '📊 Average Workload',
+                    color: 'green-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Average Load: 16 hrs/week</h4>
+                            <p>Within normal limits (22 hrs max)</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Load Distribution</h4>
+                            <ul class="info-list">
+                                <li>Theory Classes: 12 hrs avg</li>
+                                <li>Lab Sessions: 3 hrs avg</li>
+                                <li>Other Duties: 1 hr avg</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Department Averages</h4>
+                            <ul class="info-list">
+                                <li>CSE: 18.5 hrs (highest)</li>
+                                <li>ECE: 16.2 hrs</li>
+                                <li>Mathematics: 13.5 hrs</li>
+                                <li>Mechanical: 15.2 hrs</li>
+                                <li>Civil: 14.8 hrs</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'overloaded': {
+                    title: '⚠️ Overloaded Faculty',
+                    color: 'red-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>3 Faculty Above 22 hrs/week</h4>
+                            <p>Immediate attention required</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Dr. R. Kumar (ECE)</h4>
+                            <ul class="info-list">
+                                <li>Current Load: <strong>26 hrs/week</strong></li>
+                                <li>Excess: 4 hours</li>
+                                <li>Subjects: Digital Electronics (4), Communication (3), Project (2)</li>
+                                <li>Action: Redistribute 2 hours to Prof. Sharma</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Prof. A. Verma (CSE)</h4>
+                            <ul class="info-list">
+                                <li>Current Load: <strong>24 hrs/week</strong></li>
+                                <li>Excess: 2 hours</li>
+                                <li>Subjects: Algorithms (4), DBMS (3), Networks (2), Lab (2)</li>
+                                <li>Action: Assign DBMS lab to Dr. Singh</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Dr. M. Patel (ME)</h4>
+                            <ul class="info-list">
+                                <li>Current Load: <strong>23 hrs/week</strong></li>
+                                <li>Excess: 1 hour</li>
+                                <li>Subjects: Thermodynamics (3), CAD/CAM (3), Workshop (2)</li>
+                                <li>Action: Move workshop to next semester</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'on-leave': {
+                    title: '📋 Faculty on Leave Today',
+                    color: 'blue-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>3 Faculty on Leave</h4>
+                            <p>Date: April 10, 2025</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Dr. Ramesh Kumar (CSE)</h4>
+                            <ul class="info-list">
+                                <li><strong>Leave Period:</strong> Apr 7-14, 2025</li>
+                                <li><strong>Reason:</strong> Medical leave</li>
+                                <li><strong>Affected Classes:</strong> Data Structures, Algorithms</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Prof. Priya Sharma (ECE)</h4>
+                            <ul class="info-list">
+                                <li><strong>Leave Period:</strong> Apr 8-10, 2025</li>
+                                <li><strong>Reason:</strong> Conference presentation</li>
+                                <li><strong>Affected Classes:</strong> Digital Electronics, Circuit Theory</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Dr. Amit Verma (ME)</h4>
+                            <ul class="info-list">
+                                <li><strong>Leave Period:</strong> Apr 9-12, 2025</li>
+                                <li><strong>Reason:</strong> Personal leave</li>
+                                <li><strong>Affected Classes:</strong> Thermodynamics, Fluid Mechanics</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'substitutes': {
+                    title: '👥 Substitute Assignments',
+                    color: 'green-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>2 Substitutes Assigned</h4>
+                            <p>Covering for faculty on leave</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Prof. Ananya Singh</h4>
+                            <ul class="info-list">
+                                <li><strong>Covering for:</strong> Dr. Ramesh Kumar</li>
+                                <li><strong>Classes:</strong>
+                                    <ul style="margin-left: 1rem;">
+                                        <li>CSE-301: Data Structures (Mon, Wed 10:00 AM)</li>
+                                        <li>CSE-302: Algorithms (Tue, Thu 2:00 PM)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Contact:</strong> ananya.singh@bennett.edu.in</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Dr. Vikram Patel</h4>
+                            <ul class="info-list">
+                                <li><strong>Covering for:</strong> Prof. Priya Sharma</li>
+                                <li><strong>Classes:</strong>
+                                    <ul style="margin-left: 1rem;">
+                                        <li>ECE-201: Digital Electronics (Mon, Wed 11:00 AM)</li>
+                                        <li>ECE-205: Circuit Theory (Fri 9:00 AM)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Contact:</strong> vikram.patel@bennett.edu.in</li>
+                            </ul>
+                        </div>
+                    `
+                }
+            };
+            
+            const data = sectionData[section];
+            if (data) {
+                title.textContent = data.title;
+                content.innerHTML = data.content;
+                dialogBox.classList.add(data.color);
+                dialog.classList.add('active');
+            }
+        }
+        
+        function closeFacultyDialog() {
+            const dialog = document.getElementById('facultyDialog');
+            dialog.classList.remove('active');
+        }
+        
+        // Close dialog when clicking outside
+        document.addEventListener('click', function(e) {
+            const dialog = document.getElementById('facultyDialog');
+            if (dialog && dialog.classList.contains('active')) {
+                if (e.target === dialog) {
+                    closeFacultyDialog();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

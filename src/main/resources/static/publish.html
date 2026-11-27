@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publish Timetable - ClassSync</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <rect x="8" y="8" width="14" height="14" rx="3" fill="#4F46E5"/>
+                        <rect x="26" y="8" width="14" height="14" rx="3" fill="#6366F1"/>
+                        <rect x="8" y="26" width="14" height="14" rx="3" fill="#818CF8"/>
+                        <rect x="26" y="26" width="14" height="14" rx="3" fill="#A5B4FC"/>
+                    </svg>
+                    <span>ClassSync</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                    <span>Overview</span>
+                </a>
+                <a href="input-wizard.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    <span>Input Parameters</span>
+                </a>
+                <a href="room-management.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+                    <span>Room Management</span>
+                </a>
+                <a href="faculty-load.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                    <span>Faculty Load</span>
+                </a>
+                <a href="publish.html" class="nav-item active">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                    <span>Publish</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <p class="user-name">Admin User</p>
+                        <p class="user-role">Administrator</p>
+                    </div>
+                </div>
+                <button class="btn btn-text" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Publish & Export Timetable</h1>
+            </header>
+            
+            <!-- Publish Status Banner -->
+            <div class="publish-banner ready clickable-section" onclick="showPublishInfo('status')">
+                <div class="banner-content">
+                    <div class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+                    <div class="banner-text">
+                        <h3>Timetable Ready to Publish</h3>
+                        <p>Last generated: Oct 23, 2024 • 56 subjects • 12 batches • 0 conflicts</p>
+                    </div>
+                </div>
+                <div class="banner-actions" onclick="event.stopPropagation()">
+                    <button class="btn btn-secondary">Save as Draft</button>
+                    <button class="btn btn-success" onclick="publishTimetable()">Publish to All Users</button>
+                </div>
+            </div>
+            
+            <!-- Full Timetable Preview -->
+            <div class="panel panel-full">
+                <div class="panel-header">
+                    <h3>Final Preview</h3>
+                    <div class="batch-tabs">
+                        <button class="tab-btn active">CSE-A</button>
+                        <button class="tab-btn">CSE-B</button>
+                        <button class="tab-btn">CSE-C</button>
+                        <button class="tab-btn">ECE-A</button>
+                        <button class="tab-btn">ECE-B</button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="timetable-grid">
+                        <table class="timetable-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Mon</th>
+                                    <th>Tue</th>
+                                    <th>Wed</th>
+                                    <th>Thu</th>
+                                    <th>Fri</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="time-slot">9:00 - 10:00</td>
+                                    <td class="slot theory">DBMS</td>
+                                    <td class="slot theory">DS</td>
+                                    <td class="slot lab">DS Lab</td>
+                                    <td class="slot theory">Math</td>
+                                    <td class="slot elective">AI</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">10:00 - 11:00</td>
+                                    <td class="slot theory">CN</td>
+                                    <td class="slot theory">DBMS</td>
+                                    <td class="slot theory">DS</td>
+                                    <td class="slot lab">CN Lab</td>
+                                    <td class="slot theory">Math</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">11:00 - 12:00</td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">OS</td>
+                                    <td class="slot theory">CN</td>
+                                    <td class="slot theory">DBMS</td>
+                                    <td class="slot lab">OS Lab</td>
+                                </tr>
+                                <tr class="break-row">
+                                    <td class="time-slot">12:00 - 13:00</td>
+                                    <td colspan="5" class="break">LUNCH BREAK</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">13:00 - 14:00</td>
+                                    <td class="slot theory">OS</td>
+                                    <td class="slot elective">ML</td>
+                                    <td class="slot theory">CN</td>
+                                    <td class="slot theory">OS</td>
+                                    <td class="slot theory">DS</td>
+                                </tr>
+                                <tr>
+                                    <td class="time-slot">14:00 - 15:00</td>
+                                    <td class="slot lab">DBMS Lab</td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">OS</td>
+                                    <td class="slot free">-</td>
+                                    <td class="slot theory">CN</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Pre-publish Checklist -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Pre-Publish Checklist</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="checklist">
+                            <div class="checklist-item passed">
+                                <span class="check-icon">✓</span>
+                                <span class="check-text">All conflicts resolved</span>
+                                <span class="check-badge">0 clashes</span>
+                            </div>
+                            <div class="checklist-item passed">
+                                <span class="check-icon">✓</span>
+                                <span class="check-text">All subjects assigned</span>
+                                <span class="check-badge">56 assigned</span>
+                            </div>
+                            <div class="checklist-item passed">
+                                <span class="check-icon">✓</span>
+                                <span class="check-text">Room capacity verified</span>
+                                <span class="check-badge">All OK</span>
+                            </div>
+                            <div class="checklist-item passed">
+                                <span class="check-icon">✓</span>
+                                <span class="check-text">Fixed slots locked</span>
+                                <span class="check-badge">4 locked</span>
+                            </div>
+                            <div class="checklist-item passed">
+                                <span class="check-icon">✓</span>
+                                <span class="check-text">Faculty load balanced</span>
+                                <span class="check-badge">3 warnings</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Version History -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Version History</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="version-list">
+                            <div class="version-item current">
+                                <div class="version-info">
+                                    <h4>Version 3 (Current Draft)</h4>
+                                    <p>Oct 23, 2024 • 2:30 PM</p>
+                                </div>
+                                <span class="badge badge-amber">Draft</span>
+                            </div>
+                            <div class="version-item">
+                                <div class="version-info">
+                                    <h4>Version 2</h4>
+                                    <p>Oct 22, 2024 • 11:15 AM</p>
+                                </div>
+                                <button class="btn btn-sm btn-text">Rollback</button>
+                            </div>
+                            <div class="version-item">
+                                <div class="version-info">
+                                    <h4>Version 1</h4>
+                                    <p>Oct 21, 2024 • 4:00 PM</p>
+                                </div>
+                                <button class="btn btn-sm btn-text">Rollback</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Export Options -->
+            <div class="panel panel-full">
+                <div class="panel-header">
+                    <h3>Export Formats</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="export-grid">
+                        <div class="export-card clickable-section" onclick="showPublishInfo('pdf')">
+                            <div class="export-icon">📄</div>
+                            <h4>PDF</h4>
+                            <p>Printable landscape schedule</p>
+                            <button class="btn btn-secondary btn-full" onclick="exportToPDF(this)">Download PDF</button>
+                        </div>
+                        <div class="export-card clickable-section" onclick="showPublishInfo('excel')">
+                            <div class="export-icon">📊</div>
+                            <h4>Excel</h4>
+                            <p>Full grid spreadsheet (.xlsx)</p>
+                            <button class="btn btn-secondary btn-full" onclick="exportToExcel(this)">Download Excel</button>
+                        </div>
+                        <div class="export-card clickable-section" onclick="showPublishInfo('ical')">
+                            <div class="export-icon">📅</div>
+                            <h4>iCal</h4>
+                            <p>Subscribe to phone calendar</p>
+                            <button class="btn btn-secondary btn-full" onclick="exportToICal(this)">Get iCal Feed</button>
+                        </div>
+                        <div class="export-card clickable-section" onclick="showPublishInfo('api')">
+                            <div class="export-icon">🔌</div>
+                            <h4>JSON / API</h4>
+                            <p>For developer integrations</p>
+                            <button class="btn btn-secondary btn-full" onclick="copyAPIUrl()">API Docs</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notify Section -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Notify Users</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="notify-section">
+                        <div class="notify-stats">
+                            <div class="notify-stat clickable-section" onclick="showPublishInfo('faculty-notify')">
+                                <span class="notify-count">38</span>
+                                <span class="notify-label">Faculty members</span>
+                            </div>
+                            <div class="notify-stat clickable-section" onclick="showPublishInfo('students-notify')">
+                                <span class="notify-count">480</span>
+                                <span class="notify-label">Students</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="notifyAllUsers()">
+                            Notify All Users on Publish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Dialog Overlay -->
+    <div id="publishDialog" class="dialog-overlay">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <h3 id="publishDialogTitle">Publish Information</h3>
+            </div>
+            <div class="dialog-content" id="publishDialogContent">
+            </div>
+            <div class="dialog-footer">
+                <button class="btn btn-secondary" onclick="closePublishDialog()">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/publish.js"></script>
+    <script>
+        // Publish Dialog Functions
+        function showPublishInfo(section) {
+            const dialog = document.getElementById('publishDialog');
+            const dialogBox = dialog.querySelector('.dialog-box');
+            const title = document.getElementById('publishDialogTitle');
+            const content = document.getElementById('publishDialogContent');
+            
+            // Remove all color classes
+            dialogBox.classList.remove('blue-dialog', 'green-dialog', 'purple-dialog', 'red-dialog');
+            
+            const sectionData = {
+                'status': {
+                    title: '📋 Publish Status',
+                    color: 'green-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Timetable Ready to Publish</h4>
+                            <p>All checks passed. The timetable is ready for publication.</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Statistics</h4>
+                            <div class="stat-detail-grid">
+                                <div class="stat-detail-item">
+                                    <span class="value">56</span>
+                                    <span class="label">Subjects</span>
+                                </div>
+                                <div class="stat-detail-item">
+                                    <span class="value">12</span>
+                                    <span class="label">Batches</span>
+                                </div>
+                                <div class="stat-detail-item">
+                                    <span class="value">0</span>
+                                    <span class="label">Conflicts</span>
+                                </div>
+                                <div class="stat-detail-item">
+                                    <span class="value">24</span>
+                                    <span class="label">Rooms</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-section">
+                            <h4>Last Generated</h4>
+                            <p>October 23, 2024 at 2:30 PM</p>
+                        </div>
+                    `
+                },
+                'pdf': {
+                    title: '📄 PDF Export',
+                    color: 'red-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>PDF Export</h4>
+                            <p>Downloads a real PDF document (A4 landscape) with the full timetable grid — day, time, subject, faculty, and room columns.</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Contents</h4>
+                            <ul class="info-list">
+                                <li>All non-conflict slots for the selected timetable version</li>
+                                <li>Print-ready layout</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'excel': {
+                    title: '📊 Excel Export',
+                    color: 'green-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Excel Export (.xlsx)</h4>
+                            <p>Downloads a real Excel workbook that opens directly in Excel, Google Sheets, or LibreOffice.</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Columns</h4>
+                            <ul class="info-list">
+                                <li>Day, Time Slot, Subject, Subject Code</li>
+                                <li>Faculty, Room, Type</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'ical': {
+                    title: '📅 iCal Calendar Feed',
+                    color: 'blue-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Calendar Integration</h4>
+                            <p>Subscribe to timetable on your phone or calendar app.</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Supported Apps</h4>
+                            <ul class="info-list">
+                                <li>Google Calendar</li>
+                                <li>Apple Calendar</li>
+                                <li>Outlook</li>
+                                <li>Any iCal-compatible app</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Features</h4>
+                            <ul class="info-list">
+                                <li>Auto-sync on schedule changes</li>
+                                <li>Class reminders</li>
+                                <li>Room information included</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'api': {
+                    title: '🔌 API & JSON Export',
+                    color: 'purple-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>Developer Integration</h4>
+                            <p>Access timetable data via REST API or download as JSON.</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>API Endpoints</h4>
+                            <ul class="info-list">
+                                <li>GET /api/admin/timetables</li>
+                                <li>GET /api/admin/timetables/{id}/preview</li>
+                                <li>GET /api/faculty/timetable</li>
+                                <li>GET /api/student/timetable</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Authentication</h4>
+                            <p>JWT Bearer token required (login via POST /api/auth/login).</p>
+                        </div>
+                    `
+                },
+                'faculty-notify': {
+                    title: '👨‍🏫 Faculty Notifications',
+                    color: 'blue-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>38 Faculty Members</h4>
+                            <p>All faculty will be notified when timetable is published.</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Notification Method</h4>
+                            <ul class="info-list">
+                                <li>Email notification</li>
+                                <li>SMS alert (optional)</li>
+                                <li>Dashboard notification</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Content</h4>
+                            <ul class="info-list">
+                                <li>Personal schedule</li>
+                                <li>Room assignments</li>
+                                <li>Subject load summary</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'students-notify': {
+                    title: '👨‍🎓 Student Notifications',
+                    color: 'green-dialog',
+                    content: `
+                        <div class="info-section">
+                            <h4>480 Students</h4>
+                            <p>All students will be notified when timetable is published.</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Notification Method</h4>
+                            <ul class="info-list">
+                                <li>Email to student ID</li>
+                                <li>Mobile app push notification</li>
+                                <li>SMS to registered numbers</li>
+                            </ul>
+                        </div>
+                        <div class="info-section">
+                            <h4>Content</h4>
+                            <ul class="info-list">
+                                <li>Batch schedule</li>
+                                <li>Subject-wise timetable</li>
+                                <li>Room locations</li>
+                            </ul>
+                        </div>
+                    `
+                }
+            };
+            
+            const data = sectionData[section];
+            if (data) {
+                title.textContent = data.title;
+                content.innerHTML = data.content;
+                dialogBox.classList.add(data.color);
+                dialog.classList.add('active');
+            }
+        }
+        
+        function closePublishDialog() {
+            const dialog = document.getElementById('publishDialog');
+            dialog.classList.remove('active');
+        }
+        
+        // Close dialog when clicking outside
+        document.addEventListener('click', function(e) {
+            const dialog = document.getElementById('publishDialog');
+            if (dialog && dialog.classList.contains('active')) {
+                if (e.target === dialog) {
+                    closePublishDialog();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

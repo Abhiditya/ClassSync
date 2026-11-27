@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Request - ClassSync</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <rect x="8" y="8" width="14" height="14" rx="3" fill="#4F46E5"/>
+                        <rect x="26" y="8" width="14" height="14" rx="3" fill="#6366F1"/>
+                        <rect x="8" y="26" width="14" height="14" rx="3" fill="#818CF8"/>
+                        <rect x="26" y="26" width="14" height="14" rx="3" fill="#A5B4FC"/>
+                    </svg>
+                    <span>ClassSync</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="faculty-timetable.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                    <span>My Timetable</span>
+                </a>
+                <a href="faculty-subjects.html" class="nav-item">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                    <span>My Subjects</span>
+                </a>
+                <a href="faculty-leave.html" class="nav-item active">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                    <span>Leave Request</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">F</div>
+                    <div class="user-details">
+                        <p class="user-name">Faculty User</p>
+                        <p class="user-role">CSE Department</p>
+                    </div>
+                </div>
+                <button class="btn btn-text" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Leave Request</h1>
+                <p class="subheader">Submit and track your leave applications</p>
+            </header>
+            
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Request Leave</h3>
+                    </div>
+                    <div class="panel-content">
+                        <form id="leaveForm">
+                            <div class="form-group">
+                                <label>Leave Date</label>
+                                <input type="date" class="form-control" id="leaveDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Reason</label>
+                                <select class="form-control" id="leaveReason" required>
+                                    <option value="">Select reason</option>
+                                    <option value="Medical">Medical</option>
+                                    <option value="Personal">Personal</option>
+                                    <option value="Conference">Conference/Workshop</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Additional Details</label>
+                                <textarea class="form-control" rows="3" placeholder="Enter any additional details..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Leave History</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="notifications-list">
+                            <div class="notification-item success">
+                                <div class="notification-icon">✓</div>
+                                <div class="notification-content">
+                                    <p class="notification-title">Leave Approved</p>
+                                    <p class="notification-text">Oct 25, 2024 - Conference</p>
+                                    <span class="notification-time">Substitute: Dr. R. Kumar</span>
+                                </div>
+                            </div>
+                            <div class="notification-item warning">
+                                <div class="notification-icon">⏳</div>
+                                <div class="notification-content">
+                                    <p class="notification-title">Pending Approval</p>
+                                    <p class="notification-text">Nov 5, 2024 - Medical</p>
+                                    <span class="notification-time">Awaiting admin approval</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/faculty.js"></script>
+</body>
+</html>
